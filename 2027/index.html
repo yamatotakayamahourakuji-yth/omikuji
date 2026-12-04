@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>法楽寺無料おみくじ2027</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <section id="omikujiScreen" class="omikuji-screen" hidden>
+      <header class="temple-header">
+        <p class="year-seal" aria-hidden="true">二〇二七</p>
+        <div class="title-plaque">
+          <h1 class="temple-title"><span class="temple-name">法楽寺</span><span class="temple-edition">無料おみくじ2027</span></h1>
+        </div>
+        <p class="temple-subtitle">一年の運勢を占います</p>
+      </header>
+      <p id="instructions" class="instructions">心を落ち着けて、<br>「おみくじを引く」ボタンを<br class="small-break">押してください</p>
+      <div class="omikuji-box" id="drawArea">
+        <button id="drawBtn" class="omikuji-button" type="button">おみくじを引く</button>
+      </div>
+
+      <nav id="previewNavigation" class="admin-navigation" aria-label="運勢の確認" hidden>
+        <button id="prevBtn" class="admin-btn" type="button">前へ</button>
+        <span id="previewCounter" class="admin-counter" aria-live="polite"></span>
+        <button id="nextBtn" class="admin-btn" type="button">次へ</button>
+      </nav>
+
+      <section id="resultCard" class="result-card" aria-labelledby="resultFortune" tabindex="-1" hidden>
+        <div id="resultNumber" class="result-number"></div>
+        <h2 id="resultFortune" class="result-fortune"></h2>
+        <p id="resultMessage" class="result-message"></p>
+        <div id="resultGod" class="result-god">
+          <p id="godName" class="god-name"></p>
+          <p id="godReading" class="god-reading"></p>
+          <p id="godNumber" class="god-info"></p>
+        </div>
+        <div id="deityCards" class="deity-cards"></div>
+      </section>
+
+      <section id="worshipGuide" class="worship-guide" hidden>
+        <h2 id="worshipTitle" class="worship-guide-title"></h2>
+        <div class="temple-images" id="templePhotos"></div>
+        <div class="map-section">
+          <h3 class="map-title">法楽寺見取り図</h3>
+          <div class="map-container">
+            <img id="templeMap" src="https://raw.githubusercontent.com/siegfriedice9-gif/omikuji-preview/383915a790f64f83d57f4b483e1095c587c9ae7c/image/3mitorizu.png" alt="法楽寺見取り図" class="temple-map" loading="lazy">
+          </div>
+        </div>
+      </section>
+      <p id="resultStatus" class="result-status" role="status"></p>
+      <button id="finishBtn" class="password-btn finish-button" type="button" hidden>おみくじを終了</button>
+      <p id="finishMessage" class="finish-message" role="status" hidden>おみくじは終了しました。この画面を閉じてください。</p>
+    </section>
+    <aside class="preview-tools" aria-label="確認用メニュー">
+      <p class="preview-notice">2027年版 確認用・景品抽選なし</p>
+      <details>
+        <summary>確認用メニュー</summary>
+        <nav aria-label="確認用の入口"><a href="?preview=results">54種類の結果を確認</a><a href="./">おみくじ画面に戻る</a></nav>
+      </details>
+    </aside>
+  </main>
+</body>
+</html>

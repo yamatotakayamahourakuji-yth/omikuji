@@ -1,0 +1,179 @@
+/* 確定カードの朱赤・金縁・放射光・青海波を、2027年版の画面全体に展開する。 */
+:root {
+  --vermilion: #a30b16;
+  --deep-red: #68070f;
+  --gold: #c69836;
+  --pale-gold: #f7dfa0;
+  --paper: #fff7e4;
+  --ink: #542b17;
+  --wave-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='44' viewBox='0 0 80 44'%3E%3Cg fill='none' stroke='%23e5bb60' stroke-width='.7' opacity='.38'%3E%3Cpath d='M-40 40a40 40 0 0 1 80 0a40 40 0 0 1 80 0M-32 40a32 32 0 0 1 64 0m16 0a32 32 0 0 1 64 0M-24 40a24 24 0 0 1 48 0m32 0a24 24 0 0 1 48 0M-16 40a16 16 0 0 1 32 0m48 0a16 16 0 0 1 32 0M-8 40a8 8 0 0 1 16 0m64 0a8 8 0 0 1 16 0'/%3E%3C/g%3E%3C/svg%3E");
+}
+[hidden] { display: none !important; }
+.small-break { display: none; }
+html { background: var(--deep-red); }
+body {
+  align-items: flex-start;
+  padding: 1.5rem 1rem;
+  background-image: var(--wave-pattern), radial-gradient(ellipse at 50% 0, #b42120, #650710 80%);
+  color: var(--ink);
+  font-family: 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', serif;
+  line-height: 1.7;
+}
+.container {
+  position: relative;
+  isolation: isolate;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 2rem 2.25rem 1.25rem;
+  border: 4px solid var(--gold);
+  border-radius: 1.5rem .3rem 1.5rem .3rem;
+  background: linear-gradient(110deg, #fffbed, #fff4d8 50%, #fffbed);
+  box-shadow: 0 0 0 3px #ffe9ad, 0 0 0 8px var(--vermilion), 0 0 0 10px var(--gold), 0 1rem 3rem #39000780;
+}
+.container::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: .5rem;
+  border: 1px solid var(--gold);
+  border-radius: 1rem .15rem 1rem .15rem;
+  pointer-events: none;
+}
+.omikuji-screen:not([hidden]) { display: block; }
+#omikujiScreen { min-height: 0; }
+.temple-header { margin: 0 0 1.5rem; }
+.year-seal {
+  display: inline-grid;
+  place-items: center;
+  padding: .15rem 1.25rem;
+  margin: 0 auto .75rem;
+  color: #8e111a;
+  font-size: 1rem;
+  letter-spacing: .35em;
+}
+.title-plaque {
+  position: relative;
+  padding: 1.1rem .75rem 1.25rem;
+  background-image: var(--wave-pattern), linear-gradient(135deg, #c91823, #850813);
+  border: 3px solid var(--gold);
+  border-radius: 45% 45% 12% 12% / 16% 16% 10% 10%;
+  box-shadow: 0 0 0 2px #f9e3a1, inset 0 0 0 3px #fff3cb, 0 .35rem 0 #bd923f4d;
+}
+.temple-title { color: #fff6d5; margin: 0; font-weight: 700; text-shadow: 0 2px 1px #5c040a; }
+.temple-name { display: block; font-size: clamp(2rem, 6vw, 2.75rem); letter-spacing: .18em; text-indent: .18em; line-height: 1.5; }
+.temple-edition { display: block; font-size: clamp(1.05rem, 3.5vw, 1.4rem); letter-spacing: .05em; }
+.temple-subtitle { color: var(--ink); font-size: 1.125rem; margin-top: 1.5rem; letter-spacing: .06em; }
+.instructions {
+  padding: 1.1rem .25rem;
+  margin-bottom: 1.5rem;
+  border-block: 1px solid #c698367a;
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.9;
+}
+.omikuji-box {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  min-height: 13rem;
+  padding: 2.75rem 1.25rem;
+  margin-bottom: 1.5rem;
+  background: repeating-conic-gradient(from -7deg at 50% 50%, #e6bd5647 0deg 4deg, #fff6dc 4deg 13deg);
+  border: 2px solid var(--gold);
+  border-radius: 1rem;
+  box-shadow: inset 0 0 0 5px #fff6dd, inset 0 0 0 7px #c69836;
+}
+.omikuji-box::before, .omikuji-box::after {
+  content: '';
+  position: absolute;
+  inset: .9rem;
+  border: 1px solid #c69836a6;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.omikuji-box::after { inset: 1.3rem; border-color: #c6983659; }
+.omikuji-button, .password-btn, .admin-btn {
+  position: relative;
+  z-index: 1;
+  padding: .9rem 1.5rem;
+  min-height: 3.5rem;
+  border: 2px solid var(--gold);
+  border-radius: 1.5rem .4rem 1.5rem .4rem;
+  background: linear-gradient(155deg, #c61825, #8d0711);
+  color: #fff4cd;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  box-shadow: 0 0 0 2px #fff0b6, 0 .35rem .8rem #640a1640, inset 0 0 0 2px #f5d38066;
+  cursor: pointer;
+}
+.omikuji-button { min-height: 4.25rem; width: min(100%, 19rem); font-size: 1.375rem; }
+.omikuji-button:hover, .password-btn:hover, .admin-btn:hover { background: linear-gradient(155deg, #de2934, #9f0b17); transform: translateY(-2px); }
+.omikuji-button:disabled, .admin-btn:disabled { opacity: .5; cursor: default; transform: none; }
+.admin-navigation:not([hidden]) { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.5rem 0; }
+.admin-btn { padding: .6rem 1rem; min-height: 2.75rem; font-size: 1rem; }
+.admin-counter { color: var(--ink); font-size: 1rem; }
+.result-card:not([hidden]), .worship-guide:not([hidden]) { display: block; opacity: 1; transform: none; }
+.result-card {
+  padding: 1.5rem 1rem;
+  min-height: 0;
+  background: #fffaee;
+  border: 2px solid var(--gold);
+  border-radius: .75rem;
+}
+.result-number { font-size: 1.125rem; color: var(--ink); margin-bottom: .5rem; }
+.result-fortune {
+  display: inline-block;
+  max-width: 100%;
+  padding: .3rem 1.15rem;
+  margin: .25rem 0 1rem;
+  border-block: 2px solid var(--gold);
+  background: var(--vermilion);
+  color: #fff4cd;
+  font-size: clamp(1.75rem, 7vw, 2.25rem);
+  text-shadow: none;
+  overflow-wrap: anywhere;
+}
+.result-message { color: var(--ink); font-size: 1.125rem; }
+.god-name { color: #8e111a; font-size: 1.25rem; }
+.god-reading { color: var(--ink); font-size: 1rem; }
+.god-info { color: var(--ink); font-size: .875rem; padding: .5rem 0; }
+.deity-cards { display: grid; gap: 1.5rem; margin-top: 1.25rem; }
+.deity-card { margin: 0; }
+.deity-card img { display: block; width: 100%; height: auto; border-radius: .35rem; }
+.deity-card figcaption { color: var(--ink); font-size: .875rem; line-height: 1.6; margin-top: .5rem; }
+.deity-card a { display: block; border-radius: .35rem; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #481f10; outline-offset: 5px; }
+.worship-guide { background: #fffaee; border-color: var(--gold); padding: 1.25rem; }
+.worship-guide-title { color: var(--ink); font-size: 1rem; }
+.temple-images { justify-content: center; }
+.temple-item { max-width: 100%; }
+.temple-label, .map-title { color: var(--ink); }
+.result-status { margin-top: 1rem; color: var(--ink); font-size: 1rem; line-height: 1.7; }
+.result-status:empty { display: none; }
+.finish-button { margin-top: 1.5rem; }
+.finish-message { color: var(--ink); font-size: 1rem; line-height: 1.8; margin-top: 1.5rem; }
+.preview-tools { margin-top: 1.75rem; padding-top: .9rem; border-top: 1px solid #c698367a; color: #71523a; font-family: 'Hiragino Sans', 'Yu Gothic', sans-serif; }
+.preview-notice { font-size: .875rem; line-height: 1.6; margin-bottom: .35rem; }
+.preview-tools summary { font-size: .875rem; cursor: pointer; width: fit-content; margin: 0 auto; }
+.preview-tools nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1rem; margin-top: .75rem; }
+.preview-tools a { color: #811421; font-size: .875rem; text-underline-offset: .2em; }
+@media (max-width: 480px) {
+  .small-break { display: initial; }
+  body { padding: 1rem .8rem; }
+  .container { padding: 1.25rem 1.1rem 1rem; margin: 0 auto; }
+  .title-plaque { padding: 1rem .5rem; }
+  .temple-subtitle { font-size: 1rem; }
+  .omikuji-box { min-height: 11rem; padding: 2.25rem 1rem; }
+  .omikuji-button { width: 100%; padding: 1rem .5rem; font-size: 1.25rem; }
+  .result-card { padding: 1.25rem .65rem; }
+  .worship-guide { padding: 1rem .75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
